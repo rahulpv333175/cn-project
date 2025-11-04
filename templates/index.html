@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do List</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
+
+        :root {
+            --color-bg-dark: #121212;
+            --color-bg-light: #1e1e1e;
+            --color-text-primary: #e0e0e0;
+            --color-text-secondary: #aaaaaa;
+            --color-border: #333333;
+            --color-primary-blue: #0d6efd;
+            --color-primary-purple: #6f42c1;
+            --color-green: #198754;
+            --color-red: #dc3545;
+            --color-yellow: #ffc107;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--color-bg-dark);
+            color: var(--color-text-primary);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: var(--color-bg-light);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .header h2 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .header h2 strong {
+            color: var(--color-primary-blue);
+        }
+
+        .header a {
+            text-decoration: none;
+            background: var(--color-yellow);
+            color: #111;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+        .header a:hover {
+            opacity: 0.8;
+            box-shadow: 0 2px 10px rgba(255, 193, 7, 0.3);
+        }
+
+        h2 {
+            font-weight: 700;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid var(--color-border);
+            margin: 2rem 0;
+        }
+
+        /* Add Task Form */
+        .add-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .add-form input[type="text"] {
+            flex-grow: 1;
+            padding: 14px;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            background: #2c2c2c;
+            color: var(--color-text-primary);
+            font-size: 1em;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .add-form input[type="text"]:focus {
+            outline: none;
+            border-color: var(--color-primary-blue);
+            box-shadow: 0 0 8px rgba(13, 110, 253, 0.5);
+        }
+        
+        .add-form button {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, var(--color-primary-blue), var(--color-primary-purple));
+            color: white;
+            font-size: 1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .add-form button:hover {
+            opacity: 0.9;
+            box-shadow: 0 4px 15px rgba(111, 66, 193, 0.4);
+        }
+
+        /* Task List */
+        .task-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 10px;
+            border-bottom: 1px solid var(--color-border);
+            transition: background-color 0.2s;
+        }
+        .task-item:hover {
+            background-color: #252525;
+        }
+        .task-item:last-child {
+            border-bottom: none;
+        }
+        
+        .task-id {
+            font-size: 0.9em;
+            background-color: #333;
+            color: #ccc;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        .task-text {
+            flex-grow: 1;
+            font-size: 1.1em;
+            line-height: 1.4;
+        }
+        .task-text.completed {
+            text-decoration: line-through;
+            color: var(--color-text-secondary);
+            font-style: italic;
+        }
+
+        /* Action Buttons */
+        .task-item form { margin: 0; }
+        .task-item button {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 700;
+            color: white;
+            transition: opacity 0.2s;
+        }
+        .task-item button:hover {
+            opacity: 0.8;
+        }
+        
+        .toggle-btn.done {
+            background: var(--color-green);
+        }
+        .toggle-btn.undo {
+            background: var(--color-yellow);
+            color: #111;
+        }
+        .delete-btn {
+            background: var(--color-red);
+        }
+
+        .message {
+            color: var(--color-red);
+            text-align: center;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h2>📋 To-Do List for <strong>{{ username }}</strong></h2>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+        
+        {% if message %}
+            <p class="message">{{ message }}</p>
+        {% endif %}
+
+        <h2>➕ Add New Task</h2>
+        <form class="add-form" action="{{ url_for('add_task') }}" method="POST">
+            <input type="text" name="task" placeholder="Enter new task description..." required>
+            <button type="submit">Add Task</button>
+        </form>
+
+        <hr>
+
+        <h2>📋 Current Tasks</h2>
+        <ul class="task-list">
+            {% if not todo_list %}
+                <li style="color: var(--color-text-secondary); text-align: center; padding: 20px 0;">No tasks yet. Add one above!</li>
+            {% endif %}
+            
+            {% for task in todo_list %}
+                <li class="task-item">
+                    <span class="task-id">{{ task.id }}</span>
+                    
+                    <span class="task-text {% if task.completed %}completed{% endif %}">
+                        {{ task.task }}
+                    </span>
+
+                    <form action="{{ url_for('toggle_task', task_id=task.id) }}" method="POST">
+                        <button type="submit" class="toggle-btn {{ 'undo' if task.completed else 'done' }}">
+                            {{ 'Undo' if task.completed else 'Done' }}
+                        </button>
+                    </form>
+                    
+                    <form action="{{ url_for('delete_task', task_id=task.id) }}" method="POST">
+                        <button type="submit" class="delete-btn">Delete</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</body>
+</html>

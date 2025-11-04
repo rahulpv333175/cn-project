@@ -1,0 +1,123 @@
+{
+    "rahul68": {
+        "tasks": {
+            "1": {
+                "id": 1,
+                "task": "rahul69",
+                "completed": false
+            },
+            "2": {
+                "id": 2,
+                "task": "hello",
+                "completed": false
+            },
+            "3": {
+                "id": 3,
+                "task": "hi brother",
+                "completed": false
+            }
+        },
+        "next_id": 4
+    },
+    "ra": {
+        "tasks": {
+            "1": {
+                "id": 1,
+                "task": "hi",
+                "completed": false
+            }
+        },
+        "next_id": 2
+    },
+    "rahul": {
+        "tasks": {
+            "1": {
+                "id": 1,
+                "task": "CN project Review 1",
+                "completed": true
+            },
+            "2": {
+                "id": 2,
+                "task": "PPT Presentation",
+                "completed": true
+            }
+        },
+        "next_id": 3
+    },
+    "rahul333175": {
+        "tasks": {
+            "1": {
+                "id": 1,
+                "task": "Ragh",
+                "completed": false
+            }
+        },
+        "next_id": 2
+    },
+    "rohit": {
+        "tasks": {
+            "1": {
+                "id": 1,
+                "task": "Cn prokct",
+                "completed": true
+            }
+        },
+        "next_id": 2
+    },
+    "Hari ": {
+        "tasks": {
+            "1": {
+                "id": 1,
+                "task": "Cn project ",
+                "completed": false
+            }
+        },
+        "next_id": 2
+    },
+    "rakesh": {
+        "tasks": {},
+        "next_id": 1
+    },
+    "thisistnd": {
+        "tasks": {},
+        "next_id": 2
+    },
+    "mrakesh25": {
+        "tasks": {},
+        "next_id": 1
+    },
+    "CN_project": {
+        "tasks": {
+            "1": {
+                "id": 1,
+                "task": "Create a Web interface using flask",
+                "completed": true
+            },
+            "2": {
+                "id": 2,
+                "task": "Create server program",
+                "completed": true
+            }
+        },
+        "next_id": 3
+    },
+    "Natalia": {
+        "tasks": {
+            "1": {
+                "id": 1,
+                "task": "Buy a mansion in Beverly Hills",
+                "completed": true
+            },
+            "2": {
+                "id": 2,
+                "task": "Buy a Lamborghini Urus",
+                "completed": true
+            }
+        },
+        "next_id": 3
+    },
+    "tharun": {
+        "tasks": {},
+        "next_id": 1
+    }
+}

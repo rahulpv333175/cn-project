@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Dark To-Do</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
+
+        :root {
+            --color-bg-dark: #121212;
+            --color-bg-light: #1e1e1e;
+            --color-text-primary: #e0e0e0;
+            --color-text-secondary: #aaaaaa;
+            --color-border: #333333;
+            --color-primary-blue: #0d6efd;
+            --color-primary-purple: #6f42c1;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--color-bg-dark);
+            color: var(--color-text-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        
+        .login-box {
+            background: var(--color-bg-light);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+        }
+        
+        h1 {
+            color: var(--color-primary-blue);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        p {
+            color: var(--color-text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1.1em;
+        }
+        
+        input[type="text"] {
+            width: calc(100% - 24px); /* Full width minus padding */
+            padding: 14px;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            background: #2c2c2c;
+            color: var(--color-text-primary);
+            font-size: 1em;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--color-primary-blue);
+            box-shadow: 0 0 8px rgba(13, 110, 253, 0.5);
+        }
+        
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, var(--color-primary-blue), var(--color-primary-purple));
+            color: white;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            opacity: 0.9;
+            box-shadow: 0 4px 15px rgba(111, 66, 193, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h1>Welcome Back!</h1>
+        <p>Enter your username to manage your tasks.</p>
+        <form action="{{ url_for('login') }}" method="POST">
+            <input type="text" name="username" placeholder="Enter your username (e.g., alice)" required>
+            <button type="submit">Login / Register</button>
+        </form>
+    </div>
+</body>
+</html>
